@@ -1,0 +1,202 @@
+global:
+  environment: prod
+  awsRegion: ap-south-1
+  clusterName: educrypt-prod-cluster
+
+namespace:
+  create: true
+  name: prod
+
+services:
+  - name: auth-service
+    appLabel: auth
+    replicas: 2
+    image: 410477564402.dkr.ecr.ap-south-1.amazonaws.com/educrypt-qa/authservice:0343906
+    imagePullPolicy: Always
+    containerPort: 3001
+    probes:
+      enabled: true
+      path: /health
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        cpu: 300m
+        memory: 512Mi
+    service:
+      name: auth-service
+      port: 80
+      targetPort: 3001
+    hpa:
+      enabled: true
+      minReplicas: 2
+      maxReplicas: 10
+      cpuAverageUtilization: 50
+
+  - name: chat-nginx
+    appLabel: chat-nginx
+    replicas: 1
+    image: nginx:1.25
+    imagePullPolicy: IfNotPresent
+    containerPort: 80
+    probes:
+      enabled: false
+    resources:
+      requests:
+        cpu: 50m
+        memory: 64Mi
+      limits:
+        cpu: 100m
+        memory: 128Mi
+    service:
+      name: chat-nginx-service
+      port: 80
+      targetPort: 80
+    hpa:
+      enabled: true
+      minReplicas: 1
+      maxReplicas: 5
+      cpuAverageUtilization: 50
+
+  - name: chat-service
+    appLabel: chat
+    replicas: 1
+    image: 410477564402.dkr.ecr.ap-south-1.amazonaws.com/educrypt-qa/chatservice:49dfa55
+    imagePullPolicy: Always
+    containerPort: 8080
+    probes:
+      enabled: true
+      path: /health
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        cpu: 300m
+        memory: 512Mi
+    service:
+      name: chat-service
+      port: 80
+      targetPort: 8080
+    hpa:
+      enabled: true
+      minReplicas: 1
+      maxReplicas: 5
+      cpuAverageUtilization: 50
+
+  - name: course-service
+    appLabel: course
+    replicas: 2
+    image: 410477564402.dkr.ecr.ap-south-1.amazonaws.com/educrypt-qa/courseservice:57ca0a3
+    imagePullPolicy: Always
+    containerPort: 4001
+    probes:
+      enabled: true
+      path: /health
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        cpu: 300m
+        memory: 512Mi
+    service:
+      name: course-service
+      port: 80
+      targetPort: 4001
+    hpa:
+      enabled: true
+      minReplicas: 2
+      maxReplicas: 10
+      cpuAverageUtilization: 50
+
+  - name: home-service
+    appLabel: home
+    replicas: 2
+    image: 410477564402.dkr.ecr.ap-south-1.amazonaws.com/educrypt-qa/homeservice:dbb99f8
+    imagePullPolicy: Always
+    containerPort: 5001
+    probes:
+      enabled: true
+      path: /health
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        cpu: 300m
+        memory: 512Mi
+    service:
+      name: home-service
+      port: 80
+      targetPort: 5001
+    hpa:
+      enabled: true
+      minReplicas: 2
+      maxReplicas: 10
+      cpuAverageUtilization: 50
+
+  - name: payment-service
+    appLabel: payment
+    replicas: 2
+    image: 410477564402.dkr.ecr.ap-south-1.amazonaws.com/educrypt-qa/paymentservice:8ee5038
+    imagePullPolicy: Always
+    containerPort: 7001
+    probes:
+      enabled: true
+      path: /health
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        cpu: 300m
+        memory: 512Mi
+    service:
+      name: payment-service
+      port: 80
+      targetPort: 7001
+    hpa:
+      enabled: true
+      minReplicas: 2
+      maxReplicas: 10
+      cpuAverageUtilization: 50
+
+ingress:
+  enabled: true
+  name: educrypt-ingress
+  className: alb
+  annotations:
+    alb.ingress.kubernetes.io/certificate-arn: REPLACE_WITH_PROD_ACM_CERTIFICATE_ARN
+    alb.ingress.kubernetes.io/group.name: educrypt-prod-group
+    alb.ingress.kubernetes.io/healthcheck-interval-seconds: "15"
+    alb.ingress.kubernetes.io/healthcheck-path: /health
+    alb.ingress.kubernetes.io/healthcheck-timeout-seconds: "10"
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80}, {"HTTPS":443}]'
+    alb.ingress.kubernetes.io/load-balancer-attributes: idle_timeout.timeout_seconds=120
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/ssl-redirect: "443"
+    alb.ingress.kubernetes.io/success-codes: 200-399
+    alb.ingress.kubernetes.io/target-type: ip
+  hosts:
+    - host: api.educrypt.ai
+      paths:
+        - path: /auth
+          serviceName: auth-service
+        - path: /user
+          serviceName: auth-service
+        - path: /payment
+          serviceName: payment-service
+        - path: /course
+          serviceName: course-service
+        - path: /home
+          serviceName: home-service
+        - path: /webhook
+          serviceName: home-service
+        - path: /chat
+          serviceName: chat-nginx-service
+        - path: /poll
+          serviceName: chat-service
+        - path: /doubt
+          serviceName: chat-service

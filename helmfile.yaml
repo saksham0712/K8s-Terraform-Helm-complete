@@ -1,0 +1,72 @@
+repositories:
+  - name: eks
+    url: https://aws.github.io/eks-charts
+  - name: external-dns
+    url: https://kubernetes-sigs.github.io/external-dns/
+  - name: metrics-server
+    url: https://kubernetes-sigs.github.io/metrics-server/
+  - name: prometheus-community
+    url: https://prometheus-community.github.io/helm-charts
+  - name: grafana
+    url: https://grafana.github.io/helm-charts
+
+helmDefaults:
+  atomic: true
+  cleanupOnFail: true
+  createNamespace: true
+  wait: true
+  timeout: 600
+
+environments:
+  prod:
+    values:
+      - values/prod.yaml
+
+releases:
+  - name: aws-load-balancer-controller
+    namespace: kube-system
+    chart: eks/aws-load-balancer-controller
+    version: 3.4.0
+    values:
+      - values/aws-load-balancer-controller-prod.yaml
+
+  - name: external-dns
+    namespace: external-dns
+    chart: external-dns/external-dns
+    version: 1.20.0
+    values:
+      - values/external-dns-prod.yaml
+
+  - name: metrics-server
+    namespace: kube-system
+    chart: metrics-server/metrics-server
+    version: 3.13.1
+    values:
+      - values/metrics-server-prod.yaml
+
+  - name: educrypt-apps
+    namespace: prod
+    chart: ./charts/educrypt-apps
+    values:
+      - values/prod.yaml
+
+  - name: monitoring
+    namespace: monitoring
+    chart: prometheus-community/kube-prometheus-stack
+    version: 83.4.2
+    values:
+      - values/monitoring-prod.yaml
+
+  - name: loki
+    namespace: monitoring
+    chart: grafana/loki-stack
+    version: 2.10.3
+    values:
+      - values/loki-prod.yaml
+
+  - name: promtail
+    namespace: monitoring
+    chart: grafana/promtail
+    version: 6.17.1
+    values:
+      - values/promtail-prod.yaml

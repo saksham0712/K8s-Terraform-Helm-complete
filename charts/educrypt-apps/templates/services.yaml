@@ -1,0 +1,37 @@
+{{- range .Values.services }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .service.name | default .name | quote }}
+  namespace: {{ $.Values.namespace.name | quote }}
+  labels:
+    {{- include "educrypt-apps.labels" $ | nindent 4 }}
+    app.kubernetes.io/name: {{ .name | quote }}
+spec:
+  type: {{ .service.type | default "ClusterIP" }}
+  selector:
+    {{- include "educrypt-apps.selectorLabels" . | nindent 4 }}
+  ports:
+    - port: {{ .service.port | default 80 }}
+      targetPort: {{ .service.targetPort | default .containerPort }}
+      protocol: TCP
+{{- end }}
+{{- range .Values.extraServices }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .name | quote }}
+  namespace: {{ $.Values.namespace.name | quote }}
+  labels:
+    {{- include "educrypt-apps.labels" $ | nindent 4 }}
+spec:
+  type: {{ .type | default "ClusterIP" }}
+  {{- with .selector }}
+  selector:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  ports:
+    {{- toYaml .ports | nindent 4 }}
+{{- end }}

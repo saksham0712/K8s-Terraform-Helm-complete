@@ -1,0 +1,6 @@
+apiVersion: v2
+name: educrypt-apps
+description: Educrypt application services, HPAs, and ALB ingress.
+type: application
+version: 0.1.0
+appVersion: "1.0"

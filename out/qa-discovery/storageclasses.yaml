@@ -1,0 +1,49 @@
+apiVersion: v1
+items:
+- apiVersion: storage.k8s.io/v1
+  kind: StorageClass
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"storage.k8s.io/v1","kind":"StorageClass","metadata":{"annotations":{},"name":"gp2"},"parameters":{"fsType":"ext4","type":"gp2"},"provisioner":"kubernetes.io/aws-ebs","volumeBindingMode":"WaitForFirstConsumer"}
+    creationTimestamp: "2026-03-30T13:56:53Z"
+    name: gp2
+    resourceVersion: "270"
+    uid: 47ec319f-3c36-4dd7-8de3-455fcfc4b71c
+  parameters:
+    fsType: ext4
+    type: gp2
+  provisioner: kubernetes.io/aws-ebs
+  reclaimPolicy: Delete
+  volumeBindingMode: WaitForFirstConsumer
+- apiVersion: storage.k8s.io/v1
+  kind: StorageClass
+  metadata:
+    annotations:
+      storageclass.kubernetes.io/is-default-class: "true"
+    creationTimestamp: "2026-04-17T10:45:08Z"
+    name: gp2-immediate
+    resourceVersion: "9748228"
+    uid: 9996841e-980c-4ee0-8fa0-7841dc58264a
+  parameters:
+    fsType: ext4
+    type: gp2
+  provisioner: kubernetes.io/aws-ebs
+  reclaimPolicy: Delete
+  volumeBindingMode: Immediate
+- apiVersion: storage.k8s.io/v1
+  kind: StorageClass
+  metadata:
+    creationTimestamp: "2026-04-17T10:46:32Z"
+    name: gp2-native
+    resourceVersion: "5648601"
+    uid: 19c33de2-3b58-4aa8-9c9c-f4ac338f52db
+  parameters:
+    fsType: ext4
+    type: gp2
+  provisioner: kubernetes.io/aws-ebs
+  reclaimPolicy: Delete
+  volumeBindingMode: Immediate
+kind: List
+metadata:
+  resourceVersion: ""

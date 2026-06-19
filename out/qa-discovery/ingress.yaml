@@ -1,0 +1,182 @@
+apiVersion: v1
+items:
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    annotations:
+      alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:ap-south-1:410477564402:certificate/c05c04f3-e5a4-4f59-a8a7-f18b34c0fc1d
+      alb.ingress.kubernetes.io/group.name: educrypt-group
+      alb.ingress.kubernetes.io/healthcheck-path: /api/health
+      alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80}, {"HTTPS":443}]'
+      alb.ingress.kubernetes.io/scheme: internet-facing
+      alb.ingress.kubernetes.io/ssl-redirect: "443"
+      alb.ingress.kubernetes.io/target-type: ip
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"Ingress","metadata":{"annotations":{"alb.ingress.kubernetes.io/certificate-arn":"arn:aws:acm:ap-south-1:410477564402:certificate/c05c04f3-e5a4-4f59-a8a7-f18b34c0fc1d","alb.ingress.kubernetes.io/group.name":"educrypt-group","alb.ingress.kubernetes.io/healthcheck-path":"/api/health","alb.ingress.kubernetes.io/listen-ports":"[{\"HTTP\":80}, {\"HTTPS\":443}]","alb.ingress.kubernetes.io/scheme":"internet-facing","alb.ingress.kubernetes.io/ssl-redirect":"443","alb.ingress.kubernetes.io/target-type":"ip"},"name":"grafana-ingress","namespace":"monitoring"},"spec":{"ingressClassName":"alb","rules":[{"host":"qa-grafana.educrypt.ai","http":{"paths":[{"backend":{"service":{"name":"monitoring-grafana","port":{"number":80}}},"path":"/","pathType":"Prefix"}]}}]}}
+    creationTimestamp: "2026-04-15T08:59:40Z"
+    finalizers:
+    - group.ingress.k8s.aws/educrypt-group
+    generation: 1
+    name: grafana-ingress
+    namespace: monitoring
+    resourceVersion: "4974497"
+    uid: 5e5ca54c-752c-406b-931c-5c3595a8b219
+  spec:
+    ingressClassName: alb
+    rules:
+    - host: qa-grafana.educrypt.ai
+      http:
+        paths:
+        - backend:
+            service:
+              name: monitoring-grafana
+              port:
+                number: 80
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer:
+      ingress:
+      - hostname: k8s-educryptgroup-f9b63f2a37-1891839235.ap-south-1.elb.amazonaws.com
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    annotations:
+      alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:ap-south-1:410477564402:certificate/c05c04f3-e5a4-4f59-a8a7-f18b34c0fc1d,arn:aws:acm:ap-south-1:410477564402:certificate/d1415476-da20-457d-a125-c5a38bf054a4
+      alb.ingress.kubernetes.io/group.name: educrypt-group
+      alb.ingress.kubernetes.io/healthcheck-interval-seconds: "15"
+      alb.ingress.kubernetes.io/healthcheck-path: /health
+      alb.ingress.kubernetes.io/healthcheck-timeout-seconds: "10"
+      alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80}, {"HTTPS":443}]'
+      alb.ingress.kubernetes.io/load-balancer-attributes: idle_timeout.timeout_seconds=120
+      alb.ingress.kubernetes.io/scheme: internet-facing
+      alb.ingress.kubernetes.io/ssl-redirect: "443"
+      alb.ingress.kubernetes.io/success-codes: 200-399
+      alb.ingress.kubernetes.io/target-type: ip
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"Ingress","metadata":{"annotations":{"alb.ingress.kubernetes.io/certificate-arn":"arn:aws:acm:ap-south-1:410477564402:certificate/c05c04f3-e5a4-4f59-a8a7-f18b34c0fc1d,arn:aws:acm:ap-south-1:410477564402:certificate/d1415476-da20-457d-a125-c5a38bf054a4","alb.ingress.kubernetes.io/group.name":"educrypt-group","alb.ingress.kubernetes.io/healthcheck-interval-seconds":"15","alb.ingress.kubernetes.io/healthcheck-path":"/health","alb.ingress.kubernetes.io/healthcheck-timeout-seconds":"10","alb.ingress.kubernetes.io/listen-ports":"[{\"HTTP\":80}, {\"HTTPS\":443}]","alb.ingress.kubernetes.io/load-balancer-attributes":"idle_timeout.timeout_seconds=120","alb.ingress.kubernetes.io/scheme":"internet-facing","alb.ingress.kubernetes.io/ssl-redirect":"443","alb.ingress.kubernetes.io/success-codes":"200-399","alb.ingress.kubernetes.io/target-type":"ip"},"name":"educrypt-ingress","namespace":"qa"},"spec":{"ingressClassName":"alb","rules":[{"host":"qa-api.educrypt.ai","http":{"paths":[{"backend":{"service":{"name":"auth-service","port":{"number":80}}},"path":"/auth","pathType":"Prefix"},{"backend":{"service":{"name":"auth-service","port":{"number":80}}},"path":"/user","pathType":"Prefix"},{"backend":{"service":{"name":"payment-service","port":{"number":80}}},"path":"/payment","pathType":"Prefix"},{"backend":{"service":{"name":"course-service","port":{"number":80}}},"path":"/course","pathType":"Prefix"},{"backend":{"service":{"name":"home-service","port":{"number":80}}},"path":"/home","pathType":"Prefix"},{"backend":{"service":{"name":"home-service","port":{"number":80}}},"path":"/webhook","pathType":"Prefix"},{"backend":{"service":{"name":"chat-nginx-service","port":{"number":80}}},"path":"/chat","pathType":"Prefix"},{"backend":{"service":{"name":"chat-service","port":{"number":80}}},"path":"/poll","pathType":"Prefix"},{"backend":{"service":{"name":"chat-service","port":{"number":80}}},"path":"/doubt","pathType":"Prefix"}]}}]}}
+    creationTimestamp: "2026-04-02T17:58:17Z"
+    finalizers:
+    - group.ingress.k8s.aws/educrypt-group
+    generation: 12
+    name: educrypt-ingress
+    namespace: qa
+    resourceVersion: "18948634"
+    uid: e56f2b96-896d-48b2-9c51-4a8d2772163a
+  spec:
+    ingressClassName: alb
+    rules:
+    - host: qa-api.educrypt.ai
+      http:
+        paths:
+        - backend:
+            service:
+              name: auth-service
+              port:
+                number: 80
+          path: /auth
+          pathType: Prefix
+        - backend:
+            service:
+              name: auth-service
+              port:
+                number: 80
+          path: /user
+          pathType: Prefix
+        - backend:
+            service:
+              name: payment-service
+              port:
+                number: 80
+          path: /payment
+          pathType: Prefix
+        - backend:
+            service:
+              name: course-service
+              port:
+                number: 80
+          path: /course
+          pathType: Prefix
+        - backend:
+            service:
+              name: home-service
+              port:
+                number: 80
+          path: /home
+          pathType: Prefix
+        - backend:
+            service:
+              name: home-service
+              port:
+                number: 80
+          path: /webhook
+          pathType: Prefix
+        - backend:
+            service:
+              name: chat-nginx-service
+              port:
+                number: 80
+          path: /chat
+          pathType: Prefix
+        - backend:
+            service:
+              name: chat-service
+              port:
+                number: 80
+          path: /poll
+          pathType: Prefix
+        - backend:
+            service:
+              name: chat-service
+              port:
+                number: 80
+          path: /doubt
+          pathType: Prefix
+  status:
+    loadBalancer:
+      ingress:
+      - hostname: k8s-educryptgroup-f9b63f2a37-1891839235.ap-south-1.elb.amazonaws.com
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    annotations:
+      alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:ap-south-1:410477564402:certificate/c05c04f3-e5a4-4f59-a8a7-f18b34c0fc1d,arn:aws:acm:ap-south-1:410477564402:certificate/d1415476-da20-457d-a125-c5a38bf054a4
+      alb.ingress.kubernetes.io/group.name: educrypt-group
+      alb.ingress.kubernetes.io/healthcheck-interval-seconds: "15"
+      alb.ingress.kubernetes.io/healthcheck-path: /ready
+      alb.ingress.kubernetes.io/healthcheck-timeout-seconds: "10"
+      alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80}, {"HTTPS":443}]'
+      alb.ingress.kubernetes.io/scheme: internet-facing
+      alb.ingress.kubernetes.io/ssl-redirect: "443"
+      alb.ingress.kubernetes.io/success-codes: 200-399
+      alb.ingress.kubernetes.io/target-type: instance
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"Ingress","metadata":{"annotations":{"alb.ingress.kubernetes.io/certificate-arn":"arn:aws:acm:ap-south-1:410477564402:certificate/c05c04f3-e5a4-4f59-a8a7-f18b34c0fc1d,arn:aws:acm:ap-south-1:410477564402:certificate/d1415476-da20-457d-a125-c5a38bf054a4","alb.ingress.kubernetes.io/group.name":"educrypt-group","alb.ingress.kubernetes.io/healthcheck-interval-seconds":"15","alb.ingress.kubernetes.io/healthcheck-path":"/ready","alb.ingress.kubernetes.io/healthcheck-timeout-seconds":"10","alb.ingress.kubernetes.io/listen-ports":"[{\"HTTP\":80}, {\"HTTPS\":443}]","alb.ingress.kubernetes.io/scheme":"internet-facing","alb.ingress.kubernetes.io/ssl-redirect":"443","alb.ingress.kubernetes.io/success-codes":"200-399","alb.ingress.kubernetes.io/target-type":"instance"},"name":"loki-ingress","namespace":"qa"},"spec":{"ingressClassName":"alb","rules":[{"host":"loki.qa-api.educrypt.ai","http":{"paths":[{"backend":{"service":{"name":"loki-proxy","port":{"number":3100}}},"path":"/","pathType":"Prefix"}]}}]}}
+    creationTimestamp: "2026-04-29T08:10:17Z"
+    finalizers:
+    - group.ingress.k8s.aws/educrypt-group
+    generation: 1
+    name: loki-ingress
+    namespace: qa
+    resourceVersion: "9778298"
+    uid: 93eb410a-51bd-49fc-a7f3-b754bf1a47d2
+  spec:
+    ingressClassName: alb
+    rules:
+    - host: loki.qa-api.educrypt.ai
+      http:
+        paths:
+        - backend:
+            service:
+              name: loki-proxy
+              port:
+                number: 3100
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer:
+      ingress:
+      - hostname: k8s-educryptgroup-f9b63f2a37-1891839235.ap-south-1.elb.amazonaws.com
+kind: List
+metadata:
+  resourceVersion: ""

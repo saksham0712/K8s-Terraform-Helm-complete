@@ -1,0 +1,29 @@
+provider:
+  name: aws
+
+sources:
+  - service
+  - ingress
+
+policy: upsert-only
+registry: txt
+txtOwnerId: educrypt-prod-cluster
+domainFilters:
+  - educrypt.ai
+
+serviceAccount:
+  create: true
+  name: external-dns
+  annotations:
+    eks.amazonaws.com/role-arn: REPLACE_WITH_PROD_EXTERNAL_DNS_IRSA_ROLE_ARN
+
+env:
+  - name: AWS_DEFAULT_REGION
+    value: ap-south-1
+
+resources:
+  requests:
+    cpu: 10m
+    memory: 32Mi
+  limits:
+    memory: 64Mi

@@ -1,0 +1,8 @@
+loki:
+  enabled: true
+promtail:
+  enabled: false
+grafana:
+  enabled: false
+prometheus:
+  enabled: false

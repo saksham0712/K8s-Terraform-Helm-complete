@@ -1,0 +1,1 @@
+arn:aws:eks:ap-south-1:410477564402:cluster/educrypt-qa-cluster

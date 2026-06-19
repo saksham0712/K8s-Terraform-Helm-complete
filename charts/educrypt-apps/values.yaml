@@ -1,0 +1,22 @@
+global:
+  environment: prod
+  awsRegion: ap-south-1
+  clusterName: ""
+
+namespace:
+  create: true
+  name: prod
+
+imagePullSecrets: []
+
+services: []
+
+ingress:
+  enabled: true
+  name: educrypt-ingress
+  className: alb
+  annotations: {}
+  hosts: []
+
+extraServices: []
+extraIngresses: []

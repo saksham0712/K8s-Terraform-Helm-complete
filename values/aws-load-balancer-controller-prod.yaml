@@ -1,0 +1,19 @@
+﻿clusterName: educrypt-prod-cluster
+region: ap-south-1
+vpcId: vpc-3d7c1954
+replicaCount: 2
+
+serviceAccount:
+  create: true
+  name: aws-load-balancer-controller
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::410477564402:role/educrypt-prod-cluster-aws-load-balancer-controller
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 200Mi
+  limits:
+    cpu: 200m
+    memory: 500Mi
+

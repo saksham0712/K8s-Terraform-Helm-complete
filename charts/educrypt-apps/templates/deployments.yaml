@@ -1,0 +1,67 @@
+{{- range .Values.services }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .name | quote }}
+  namespace: {{ $.Values.namespace.name | quote }}
+  labels:
+    {{- include "educrypt-apps.labels" $ | nindent 4 }}
+    app.kubernetes.io/name: {{ .name | quote }}
+spec:
+  replicas: {{ .replicas | default 1 }}
+  revisionHistoryLimit: {{ .revisionHistoryLimit | default 10 }}
+  selector:
+    matchLabels:
+      {{- include "educrypt-apps.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "educrypt-apps.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/name: {{ .name | quote }}
+        app.kubernetes.io/part-of: educrypt
+    spec:
+      {{- with $.Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: {{ .containerName | default .name | quote }}
+          image: {{ .image | quote }}
+          imagePullPolicy: {{ .imagePullPolicy | default "Always" }}
+          ports:
+            - containerPort: {{ .containerPort }}
+              protocol: TCP
+          {{- with .env }}
+          env:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .envFrom }}
+          envFrom:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- if .probes.enabled }}
+          livenessProbe:
+            httpGet:
+              path: {{ .probes.path | quote }}
+              port: {{ .containerPort }}
+            initialDelaySeconds: {{ .probes.initialDelaySeconds | default 20 }}
+            periodSeconds: {{ .probes.periodSeconds | default 10 }}
+            timeoutSeconds: {{ .probes.timeoutSeconds | default 5 }}
+            failureThreshold: {{ .probes.failureThreshold | default 3 }}
+          readinessProbe:
+            httpGet:
+              path: {{ .probes.path | quote }}
+              port: {{ .containerPort }}
+            initialDelaySeconds: {{ .probes.initialDelaySeconds | default 20 }}
+            periodSeconds: {{ .probes.periodSeconds | default 10 }}
+            timeoutSeconds: {{ .probes.timeoutSeconds | default 5 }}
+            failureThreshold: {{ .probes.failureThreshold | default 3 }}
+          {{- end }}
+          resources:
+            {{- toYaml .resources | nindent 12 }}
+{{- end }}

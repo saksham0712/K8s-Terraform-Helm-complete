@@ -1,0 +1,1623 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: "2026-03-30T13:59:57Z"
+    labels:
+      app.kubernetes.io/instance: amazon-cloudwatch-observability
+      app.kubernetes.io/managed-by: EKS
+      app.kubernetes.io/name: amazon-cloudwatch-observability
+      app.kubernetes.io/version: 1.0.0
+    name: amazon-cloudwatch-observability-webhook-service
+    namespace: amazon-cloudwatch
+    resourceVersion: "840"
+    uid: 8b727034-0c67-465c-8eaf-be75e5f0d357
+  spec:
+    clusterIP: 10.100.242.168
+    clusterIPs:
+    - 10.100.242.168
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 443
+      protocol: TCP
+      targetPort: 9443
+    selector:
+      app.kubernetes.io/name: amazon-cloudwatch-observability
+      control-plane: controller-manager
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: "2026-03-31T06:28:52Z"
+    labels:
+      app.kubernetes.io/component: amazon-cloudwatch-agent
+      app.kubernetes.io/instance: amazon-cloudwatch.cloudwatch-agent
+      app.kubernetes.io/managed-by: amazon-cloudwatch-agent-operator
+      app.kubernetes.io/name: cloudwatch-agent
+      app.kubernetes.io/part-of: amazon-cloudwatch-agent
+      app.kubernetes.io/version: 1.300064.1b1344
+    name: cloudwatch-agent
+    namespace: amazon-cloudwatch
+    ownerReferences:
+    - apiVersion: cloudwatch.aws.amazon.com/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: AmazonCloudWatchAgent
+      name: cloudwatch-agent
+      uid: 862157c8-67a7-4b45-92d5-5495336bc0af
+    resourceVersion: "26636443"
+    uid: dcbc9e76-57eb-4107-b50e-8870aa538a51
+  spec:
+    clusterIP: 10.100.137.249
+    clusterIPs:
+    - 10.100.137.249
+    internalTrafficPolicy: Local
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: cwa-appsig-grpc
+      port: 4315
+      protocol: TCP
+      targetPort: 4315
+    - name: cwa-appsig-http
+      port: 4316
+      protocol: TCP
+      targetPort: 4316
+    - name: cwa-appsig-xray
+      port: 2000
+      protocol: TCP
+      targetPort: 2000
+    - name: cwa-server
+      port: 4311
+      protocol: TCP
+      targetPort: 4311
+    selector:
+      app.kubernetes.io/component: amazon-cloudwatch-agent
+      app.kubernetes.io/instance: amazon-cloudwatch.cloudwatch-agent
+      app.kubernetes.io/managed-by: amazon-cloudwatch-agent-operator
+      app.kubernetes.io/part-of: amazon-cloudwatch-agent
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      service.beta.openshift.io/serving-cert-secret-name: cloudwatch-agent-headless-tls
+    creationTimestamp: "2026-03-31T06:28:52Z"
+    labels:
+      app.kubernetes.io/component: amazon-cloudwatch-agent
+      app.kubernetes.io/instance: amazon-cloudwatch.cloudwatch-agent
+      app.kubernetes.io/managed-by: amazon-cloudwatch-agent-operator
+      app.kubernetes.io/name: cloudwatch-agent
+      app.kubernetes.io/part-of: amazon-cloudwatch-agent
+      app.kubernetes.io/version: 1.300064.1b1344
+      operator.opentelemetry.io/collector-headless-service: Exists
+    name: cloudwatch-agent-headless
+    namespace: amazon-cloudwatch
+    ownerReferences:
+    - apiVersion: cloudwatch.aws.amazon.com/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: AmazonCloudWatchAgent
+      name: cloudwatch-agent
+      uid: 862157c8-67a7-4b45-92d5-5495336bc0af
+    resourceVersion: "26636453"
+    uid: a9ee97ac-f050-492e-8ce2-67e84e27d660
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Local
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: cwa-appsig-grpc
+      port: 4315
+      protocol: TCP
+      targetPort: 4315
+    - name: cwa-appsig-http
+      port: 4316
+      protocol: TCP
+      targetPort: 4316
+    - name: cwa-appsig-xray
+      port: 2000
+      protocol: TCP
+      targetPort: 2000
+    - name: cwa-server
+      port: 4311
+      protocol: TCP
+      targetPort: 4311
+    selector:
+      app.kubernetes.io/component: amazon-cloudwatch-agent
+      app.kubernetes.io/instance: amazon-cloudwatch.cloudwatch-agent
+      app.kubernetes.io/managed-by: amazon-cloudwatch-agent-operator
+      app.kubernetes.io/part-of: amazon-cloudwatch-agent
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: "2026-03-31T06:28:52Z"
+    labels:
+      app.kubernetes.io/component: amazon-cloudwatch-agent
+      app.kubernetes.io/instance: amazon-cloudwatch.cloudwatch-agent
+      app.kubernetes.io/managed-by: amazon-cloudwatch-agent-operator
+      app.kubernetes.io/name: cloudwatch-agent-monitoring
+      app.kubernetes.io/part-of: amazon-cloudwatch-agent
+      app.kubernetes.io/version: 1.300064.1b1344
+    name: cloudwatch-agent-monitoring
+    namespace: amazon-cloudwatch
+    ownerReferences:
+    - apiVersion: cloudwatch.aws.amazon.com/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: AmazonCloudWatchAgent
+      name: cloudwatch-agent
+      uid: 862157c8-67a7-4b45-92d5-5495336bc0af
+    resourceVersion: "152165"
+    uid: 4e07c5b7-85d0-4adf-ad3d-084057c51bc0
+  spec:
+    clusterIP: 10.100.106.250
+    clusterIPs:
+    - 10.100.106.250
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: monitoring
+      port: 8888
+      protocol: TCP
+      targetPort: 8888
+    selector:
+      app.kubernetes.io/component: amazon-cloudwatch-agent
+      app.kubernetes.io/instance: amazon-cloudwatch.cloudwatch-agent
+      app.kubernetes.io/managed-by: amazon-cloudwatch-agent-operator
+      app.kubernetes.io/part-of: amazon-cloudwatch-agent
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: "2026-03-31T06:28:52Z"
+    labels:
+      app.kubernetes.io/component: amazon-cloudwatch-agent
+      app.kubernetes.io/instance: amazon-cloudwatch.cloudwatch-agent-windows
+      app.kubernetes.io/managed-by: amazon-cloudwatch-agent-operator
+      app.kubernetes.io/name: cloudwatch-agent-windows
+      app.kubernetes.io/part-of: amazon-cloudwatch-agent
+      app.kubernetes.io/version: 1.300064.1b1344
+    name: cloudwatch-agent-windows
+    namespace: amazon-cloudwatch
+    ownerReferences:
+    - apiVersion: cloudwatch.aws.amazon.com/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: AmazonCloudWatchAgent
+      name: cloudwatch-agent-windows
+      uid: 134d9fa3-d05e-41b9-9ad2-d4ee5ff46c98
+    resourceVersion: "26636438"
+    uid: b6b504be-98a7-4dfb-bbcb-d8e518a0ff1a
+  spec:
+    clusterIP: 10.100.83.94
+    clusterIPs:
+    - 10.100.83.94
+    internalTrafficPolicy: Local
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: cwa-appsig-grpc
+      port: 4315
+      protocol: TCP
+      targetPort: 4315
+    - name: cwa-appsig-http
+      port: 4316
+      protocol: TCP
+      targetPort: 4316
+    - name: cwa-appsig-xray
+      port: 2000
+      protocol: TCP
+      targetPort: 2000
+    - name: cwa-server
+      port: 4311
+      protocol: TCP
+      targetPort: 4311
+    selector:
+      app.kubernetes.io/component: amazon-cloudwatch-agent
+      app.kubernetes.io/instance: amazon-cloudwatch.cloudwatch-agent-windows
+      app.kubernetes.io/managed-by: amazon-cloudwatch-agent-operator
+      app.kubernetes.io/part-of: amazon-cloudwatch-agent
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: "2026-03-31T06:28:52Z"
+    labels:
+      app.kubernetes.io/component: amazon-cloudwatch-agent
+      app.kubernetes.io/instance: amazon-cloudwatch.cloudwatch-agent-windows-container-insights
+      app.kubernetes.io/managed-by: amazon-cloudwatch-agent-operator
+      app.kubernetes.io/name: cloudwatch-agent-windows-container-insights-monitoring
+      app.kubernetes.io/part-of: amazon-cloudwatch-agent
+      app.kubernetes.io/version: 1.300064.1b1344
+    name: cloudwatch-agent-windows-container-insights-monitoring
+    namespace: amazon-cloudwatch
+    ownerReferences:
+    - apiVersion: cloudwatch.aws.amazon.com/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: AmazonCloudWatchAgent
+      name: cloudwatch-agent-windows-container-insights
+      uid: 1229a2fa-e738-400b-87c6-26bee3593360
+    resourceVersion: "152129"
+    uid: 09c25fd8-d78d-40eb-9682-ae5eee090b64
+  spec:
+    clusterIP: 10.100.87.188
+    clusterIPs:
+    - 10.100.87.188
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: monitoring
+      port: 8888
+      protocol: TCP
+      targetPort: 8888
+    selector:
+      app.kubernetes.io/component: amazon-cloudwatch-agent
+      app.kubernetes.io/instance: amazon-cloudwatch.cloudwatch-agent-windows-container-insights
+      app.kubernetes.io/managed-by: amazon-cloudwatch-agent-operator
+      app.kubernetes.io/part-of: amazon-cloudwatch-agent
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      service.beta.openshift.io/serving-cert-secret-name: cloudwatch-agent-windows-headless-tls
+    creationTimestamp: "2026-03-31T06:28:52Z"
+    labels:
+      app.kubernetes.io/component: amazon-cloudwatch-agent
+      app.kubernetes.io/instance: amazon-cloudwatch.cloudwatch-agent-windows
+      app.kubernetes.io/managed-by: amazon-cloudwatch-agent-operator
+      app.kubernetes.io/name: cloudwatch-agent-windows
+      app.kubernetes.io/part-of: amazon-cloudwatch-agent
+      app.kubernetes.io/version: 1.300064.1b1344
+      operator.opentelemetry.io/collector-headless-service: Exists
+    name: cloudwatch-agent-windows-headless
+    namespace: amazon-cloudwatch
+    ownerReferences:
+    - apiVersion: cloudwatch.aws.amazon.com/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: AmazonCloudWatchAgent
+      name: cloudwatch-agent-windows
+      uid: 134d9fa3-d05e-41b9-9ad2-d4ee5ff46c98
+    resourceVersion: "26516657"
+    uid: eaa09305-0d3d-4c60-afe6-2eaa2b599634
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Local
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: cwa-appsig-grpc
+      port: 4315
+      protocol: TCP
+      targetPort: 4315
+    - name: cwa-appsig-http
+      port: 4316
+      protocol: TCP
+      targetPort: 4316
+    - name: cwa-appsig-xray
+      port: 2000
+      protocol: TCP
+      targetPort: 2000
+    - name: cwa-server
+      port: 4311
+      protocol: TCP
+      targetPort: 4311
+    selector:
+      app.kubernetes.io/component: amazon-cloudwatch-agent
+      app.kubernetes.io/instance: amazon-cloudwatch.cloudwatch-agent-windows
+      app.kubernetes.io/managed-by: amazon-cloudwatch-agent-operator
+      app.kubernetes.io/part-of: amazon-cloudwatch-agent
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: "2026-03-31T06:28:52Z"
+    labels:
+      app.kubernetes.io/component: amazon-cloudwatch-agent
+      app.kubernetes.io/instance: amazon-cloudwatch.cloudwatch-agent-windows
+      app.kubernetes.io/managed-by: amazon-cloudwatch-agent-operator
+      app.kubernetes.io/name: cloudwatch-agent-windows-monitoring
+      app.kubernetes.io/part-of: amazon-cloudwatch-agent
+      app.kubernetes.io/version: 1.300064.1b1344
+    name: cloudwatch-agent-windows-monitoring
+    namespace: amazon-cloudwatch
+    ownerReferences:
+    - apiVersion: cloudwatch.aws.amazon.com/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: AmazonCloudWatchAgent
+      name: cloudwatch-agent-windows
+      uid: 134d9fa3-d05e-41b9-9ad2-d4ee5ff46c98
+    resourceVersion: "152197"
+    uid: cc8da7eb-5145-4f4e-a298-d64e474ca6f8
+  spec:
+    clusterIP: 10.100.154.226
+    clusterIPs:
+    - 10.100.154.226
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: monitoring
+      port: 8888
+      protocol: TCP
+      targetPort: 8888
+    selector:
+      app.kubernetes.io/component: amazon-cloudwatch-agent
+      app.kubernetes.io/instance: amazon-cloudwatch.cloudwatch-agent-windows
+      app.kubernetes.io/managed-by: amazon-cloudwatch-agent-operator
+      app.kubernetes.io/part-of: amazon-cloudwatch-agent
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      amazon-cloudwatch-agent-operator-config/sha256: 7a9d6014aaa1bbf40055b360edca395899437be08f391eee88d82d23a6de21c0
+      k8s-app: dcgm-exporter
+      prometheus.io/scrape: "true"
+    creationTimestamp: "2026-03-31T06:28:52Z"
+    labels:
+      app.kubernetes.io/component: dcgm-exporter
+      app.kubernetes.io/instance: amazon-cloudwatch.dcgm-exporter
+      app.kubernetes.io/managed-by: amazon-cloudwatch-agent-operator
+      app.kubernetes.io/name: dcgm-exporter
+      app.kubernetes.io/part-of: amazon-cloudwatch-agent
+      app.kubernetes.io/version: 4.5.2-4.8.1-ubuntu22.04
+      k8s-app: dcgm-exporter-service
+      version: v1
+    name: dcgm-exporter-service
+    namespace: amazon-cloudwatch
+    ownerReferences:
+    - apiVersion: cloudwatch.aws.amazon.com/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: DcgmExporter
+      name: dcgm-exporter
+      uid: e8a43140-7114-40f7-a671-810cda4933e8
+    resourceVersion: "152138"
+    uid: 618b9184-54f7-4847-9fe9-206009b4127b
+  spec:
+    clusterIP: 10.100.180.71
+    clusterIPs:
+    - 10.100.180.71
+    internalTrafficPolicy: Local
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: metrics
+      port: 9400
+      protocol: TCP
+      targetPort: 9400
+    selector:
+      app.kubernetes.io/component: dcgm-exporter
+      app.kubernetes.io/instance: amazon-cloudwatch.dcgm-exporter
+      app.kubernetes.io/managed-by: amazon-cloudwatch-agent-operator
+      app.kubernetes.io/part-of: amazon-cloudwatch-agent
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      amazon-cloudwatch-agent-operator-config/sha256: 5f502ff71852e9c3d1daa47b175907ad15e0f7141f1abb87bf2779d7dfbe2240
+      k8s-app: neuron-monitor
+      prometheus.io/scrape: "true"
+    creationTimestamp: "2026-03-31T06:28:52Z"
+    labels:
+      app.kubernetes.io/component: neuron-monitor
+      app.kubernetes.io/instance: amazon-cloudwatch.neuron-monitor
+      app.kubernetes.io/managed-by: amazon-cloudwatch-agent-operator
+      app.kubernetes.io/name: neuron-monitor
+      app.kubernetes.io/part-of: amazon-cloudwatch-agent
+      app.kubernetes.io/version: 1.8.0
+      k8s-app: neuron-monitor-service
+      version: v1
+    name: neuron-monitor-service
+    namespace: amazon-cloudwatch
+    ownerReferences:
+    - apiVersion: cloudwatch.aws.amazon.com/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: NeuronMonitor
+      name: neuron-monitor
+      uid: 47c890dc-e069-4155-b204-c46a42d4ad56
+    resourceVersion: "152135"
+    uid: e08db81f-55d2-4ad7-a9b1-ac6409a35278
+  spec:
+    clusterIP: 10.100.108.166
+    clusterIPs:
+    - 10.100.108.166
+    internalTrafficPolicy: Local
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: metrics
+      port: 8000
+      protocol: TCP
+      targetPort: 8000
+    selector:
+      app.kubernetes.io/component: neuron-monitor
+      app.kubernetes.io/instance: amazon-cloudwatch.neuron-monitor
+      app.kubernetes.io/managed-by: amazon-cloudwatch-agent-operator
+      app.kubernetes.io/part-of: amazon-cloudwatch-agent
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: "2026-03-30T13:56:50Z"
+    labels:
+      component: apiserver
+      provider: kubernetes
+    name: kubernetes
+    namespace: default
+    resourceVersion: "204"
+    uid: 6579fa40-14c6-4696-a2e1-aebd8c369b33
+  spec:
+    clusterIP: 10.100.0.1
+    clusterIPs:
+    - 10.100.0.1
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: https
+      port: 443
+      protocol: TCP
+      targetPort: 443
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: "2026-03-30T14:00:07Z"
+    labels:
+      app.kubernetes.io/instance: external-dns
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: external-dns
+      app.kubernetes.io/version: 0.19.0
+      helm.sh/chart: external-dns-1.19.0
+    name: external-dns
+    namespace: external-dns
+    resourceVersion: "968"
+    uid: 0381dc05-b290-4ca0-a84d-2bc1af7e5b36
+  spec:
+    clusterIP: 10.100.204.246
+    clusterIPs:
+    - 10.100.204.246
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 7979
+      protocol: TCP
+      targetPort: http
+    selector:
+      app.kubernetes.io/instance: external-dns
+      app.kubernetes.io/name: external-dns
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"labels":{"app.kubernetes.io/name":"aws-load-balancer-controller"},"name":"aws-load-balancer-webhook-service","namespace":"kube-system"},"spec":{"ports":[{"port":443,"targetPort":9443}],"selector":{"app.kubernetes.io/component":"controller","app.kubernetes.io/name":"aws-load-balancer-controller"}}}
+    creationTimestamp: "2026-04-02T17:22:56Z"
+    labels:
+      app.kubernetes.io/name: aws-load-balancer-controller
+    name: aws-load-balancer-webhook-service
+    namespace: kube-system
+    resourceVersion: "770339"
+    uid: 90e58ca9-6435-47d7-a26c-f6493d0206e3
+  spec:
+    clusterIP: 10.100.248.125
+    clusterIPs:
+    - 10.100.248.125
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 443
+      protocol: TCP
+      targetPort: 9443
+    selector:
+      app.kubernetes.io/component: controller
+      app.kubernetes.io/name: aws-load-balancer-controller
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: "2026-03-30T13:56:52Z"
+    name: eks-extension-metrics-api
+    namespace: kube-system
+    resourceVersion: "261"
+    uid: fd6f7f96-83e5-41bd-9ab4-2c6da8410f36
+  spec:
+    clusterIP: 10.100.34.230
+    clusterIPs:
+    - 10.100.34.230
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: metrics-api
+      port: 443
+      protocol: TCP
+      targetPort: 10443
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      prometheus.io/port: "9153"
+      prometheus.io/scrape: "true"
+    creationTimestamp: "2026-03-30T14:00:07Z"
+    labels:
+      eks.amazonaws.com/component: kube-dns
+      k8s-app: kube-dns
+      kubernetes.io/cluster-service: "true"
+      kubernetes.io/name: CoreDNS
+    name: kube-dns
+    namespace: kube-system
+    resourceVersion: "977"
+    uid: aabcfd27-0300-484e-bf69-a4565a6d8c77
+  spec:
+    clusterIP: 10.100.0.10
+    clusterIPs:
+    - 10.100.0.10
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: dns
+      port: 53
+      protocol: UDP
+      targetPort: 53
+    - name: dns-tcp
+      port: 53
+      protocol: TCP
+      targetPort: 53
+    - name: metrics
+      port: 9153
+      protocol: TCP
+      targetPort: 9153
+    selector:
+      k8s-app: kube-dns
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: "2026-03-30T14:00:06Z"
+    labels:
+      app.kubernetes.io/instance: metrics-server
+      app.kubernetes.io/managed-by: EKS
+      app.kubernetes.io/name: metrics-server
+      app.kubernetes.io/version: 0.7.2
+    name: metrics-server
+    namespace: kube-system
+    resourceVersion: "921"
+    uid: e5ef1318-7d0f-484e-8c05-b62cfbc1b07f
+  spec:
+    clusterIP: 10.100.147.59
+    clusterIPs:
+    - 10.100.147.59
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - appProtocol: https
+      name: https
+      port: 443
+      protocol: TCP
+      targetPort: https
+    selector:
+      app.kubernetes.io/instance: metrics-server
+      app.kubernetes.io/name: metrics-server
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: monitoring
+      meta.helm.sh/release-namespace: monitoring
+    creationTimestamp: "2026-04-15T06:04:31Z"
+    labels:
+      app: kube-prometheus-stack-coredns
+      app.kubernetes.io/instance: monitoring
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/part-of: kube-prometheus-stack
+      app.kubernetes.io/version: 83.4.2
+      chart: kube-prometheus-stack-83.4.2
+      heritage: Helm
+      jobLabel: coredns
+      release: monitoring
+    name: monitoring-kube-prometheus-coredns
+    namespace: kube-system
+    resourceVersion: "4919257"
+    uid: 31206307-2e8b-48c8-af51-09ad06656a16
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http-metrics
+      port: 9153
+      protocol: TCP
+      targetPort: 9153
+    selector:
+      k8s-app: kube-dns
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: monitoring
+      meta.helm.sh/release-namespace: monitoring
+    creationTimestamp: "2026-04-15T06:04:31Z"
+    labels:
+      app: kube-prometheus-stack-kube-controller-manager
+      app.kubernetes.io/instance: monitoring
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/part-of: kube-prometheus-stack
+      app.kubernetes.io/version: 83.4.2
+      chart: kube-prometheus-stack-83.4.2
+      heritage: Helm
+      jobLabel: kube-controller-manager
+      release: monitoring
+    name: monitoring-kube-prometheus-kube-controller-manager
+    namespace: kube-system
+    resourceVersion: "4919255"
+    uid: c0a98dfe-bca7-4af4-9445-185ed74360bb
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http-metrics
+      port: 10257
+      protocol: TCP
+      targetPort: 10257
+    selector:
+      component: kube-controller-manager
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: monitoring
+      meta.helm.sh/release-namespace: monitoring
+    creationTimestamp: "2026-04-15T06:04:31Z"
+    labels:
+      app: kube-prometheus-stack-kube-etcd
+      app.kubernetes.io/instance: monitoring
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/part-of: kube-prometheus-stack
+      app.kubernetes.io/version: 83.4.2
+      chart: kube-prometheus-stack-83.4.2
+      heritage: Helm
+      jobLabel: kube-etcd
+      release: monitoring
+    name: monitoring-kube-prometheus-kube-etcd
+    namespace: kube-system
+    resourceVersion: "4919260"
+    uid: a9c6c1bb-12e5-4b42-af23-305514cef23c
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http-metrics
+      port: 2381
+      protocol: TCP
+      targetPort: 2381
+    selector:
+      component: etcd
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: monitoring
+      meta.helm.sh/release-namespace: monitoring
+    creationTimestamp: "2026-04-15T06:04:31Z"
+    labels:
+      app: kube-prometheus-stack-kube-proxy
+      app.kubernetes.io/instance: monitoring
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/part-of: kube-prometheus-stack
+      app.kubernetes.io/version: 83.4.2
+      chart: kube-prometheus-stack-83.4.2
+      heritage: Helm
+      jobLabel: kube-proxy
+      release: monitoring
+    name: monitoring-kube-prometheus-kube-proxy
+    namespace: kube-system
+    resourceVersion: "4919286"
+    uid: 0c98c7d9-c28a-4ed1-8309-73625ee77cdb
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http-metrics
+      port: 10249
+      protocol: TCP
+      targetPort: 10249
+    selector:
+      k8s-app: kube-proxy
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: monitoring
+      meta.helm.sh/release-namespace: monitoring
+    creationTimestamp: "2026-04-15T06:04:31Z"
+    labels:
+      app: kube-prometheus-stack-kube-scheduler
+      app.kubernetes.io/instance: monitoring
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/part-of: kube-prometheus-stack
+      app.kubernetes.io/version: 83.4.2
+      chart: kube-prometheus-stack-83.4.2
+      heritage: Helm
+      jobLabel: kube-scheduler
+      release: monitoring
+    name: monitoring-kube-prometheus-kube-scheduler
+    namespace: kube-system
+    resourceVersion: "4919256"
+    uid: 7e07a48f-5704-48a7-9558-5e15d48c3235
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http-metrics
+      port: 10259
+      protocol: TCP
+      targetPort: 10259
+    selector:
+      component: kube-scheduler
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: "2026-04-15T06:04:38Z"
+    labels:
+      app.kubernetes.io/managed-by: prometheus-operator
+      app.kubernetes.io/name: kubelet
+      k8s-app: kubelet
+    name: monitoring-kube-prometheus-kubelet
+    namespace: kube-system
+    resourceVersion: "4919493"
+    uid: 641fb4f3-a21a-44d8-b955-6b8baa399b6a
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    - IPv6
+    ipFamilyPolicy: RequireDualStack
+    ports:
+    - name: https-metrics
+      port: 10250
+      protocol: TCP
+      targetPort: 10250
+    - name: cadvisor
+      port: 4194
+      protocol: TCP
+      targetPort: 4194
+    - name: http-metrics
+      port: 10255
+      protocol: TCP
+      targetPort: 10255
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: "2026-04-15T06:04:40Z"
+    labels:
+      app.kubernetes.io/managed-by: prometheus-operator
+      managed-by: prometheus-operator
+      operated-alertmanager: "true"
+    name: alertmanager-operated
+    namespace: monitoring
+    ownerReferences:
+    - apiVersion: monitoring.coreos.com/v1
+      kind: Alertmanager
+      name: monitoring-kube-prometheus-alertmanager
+      uid: 195b3bf3-6997-44d3-afb4-229ab71ed144
+    resourceVersion: "4919537"
+    uid: 40af3fad-d125-4fd3-b885-762b343fd8c4
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http-web
+      port: 9093
+      protocol: TCP
+      targetPort: http-web
+    - name: tcp-mesh
+      port: 9094
+      protocol: TCP
+      targetPort: mesh-tcp
+    - name: udp-mesh
+      port: 9094
+      protocol: UDP
+      targetPort: mesh-udp
+    publishNotReadyAddresses: true
+    selector:
+      app.kubernetes.io/name: alertmanager
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"labels":{"app":"external-node"},"name":"external-nodes","namespace":"monitoring"},"spec":{"clusterIP":"None","ports":[{"name":"metrics","port":9100,"targetPort":9100}]}}
+    creationTimestamp: "2026-04-18T11:39:18Z"
+    labels:
+      app: external-node
+    name: external-nodes
+    namespace: monitoring
+    resourceVersion: "6010704"
+    uid: e0d0d6bb-5a7d-4ea8-86fd-df5aacc5621e
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    - IPv6
+    ipFamilyPolicy: RequireDualStack
+    ports:
+    - name: metrics
+      port: 9100
+      protocol: TCP
+      targetPort: 9100
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: loki
+      meta.helm.sh/release-namespace: monitoring
+    creationTimestamp: "2026-04-29T06:37:58Z"
+    labels:
+      app: loki
+      app.kubernetes.io/managed-by: Helm
+      chart: loki-2.16.0
+      heritage: Helm
+      release: loki
+    name: loki
+    namespace: monitoring
+    resourceVersion: "9758150"
+    uid: 285f065b-c4e8-4f3d-9131-ba2df0075340
+  spec:
+    clusterIP: 10.100.41.243
+    clusterIPs:
+    - 10.100.41.243
+    externalTrafficPolicy: Cluster
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http-metrics
+      nodePort: 31488
+      port: 3100
+      protocol: TCP
+      targetPort: http-metrics
+    selector:
+      app: loki
+      release: loki
+    sessionAffinity: None
+    type: NodePort
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: loki
+      meta.helm.sh/release-namespace: monitoring
+    creationTimestamp: "2026-04-29T06:37:58Z"
+    labels:
+      app: loki
+      app.kubernetes.io/managed-by: Helm
+      chart: loki-2.16.0
+      heritage: Helm
+      release: loki
+      variant: headless
+    name: loki-headless
+    namespace: monitoring
+    resourceVersion: "9756280"
+    uid: fcea326a-9aa8-4cc1-8a80-3595f4a0e776
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http-metrics
+      port: 3100
+      protocol: TCP
+      targetPort: http-metrics
+    selector:
+      app: loki
+      release: loki
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: loki
+      meta.helm.sh/release-namespace: monitoring
+    creationTimestamp: "2026-04-29T06:37:58Z"
+    labels:
+      app: loki
+      app.kubernetes.io/managed-by: Helm
+      chart: loki-2.16.0
+      heritage: Helm
+      release: loki
+    name: loki-memberlist
+    namespace: monitoring
+    resourceVersion: "9756279"
+    uid: 6e3341b3-17a4-4c65-9005-9e127e5ddc3d
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 7946
+      protocol: TCP
+      targetPort: memberlist-port
+    publishNotReadyAddresses: true
+    selector:
+      app: loki
+      release: loki
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: monitoring
+      meta.helm.sh/release-namespace: monitoring
+    creationTimestamp: "2026-04-15T06:04:31Z"
+    finalizers:
+    - service.kubernetes.io/load-balancer-cleanup
+    labels:
+      app.kubernetes.io/instance: monitoring
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: grafana
+      app.kubernetes.io/version: 12.4.3
+      helm.sh/chart: grafana-11.6.1
+    name: monitoring-grafana
+    namespace: monitoring
+    resourceVersion: "4923290"
+    uid: 9d8a4751-c8b5-49ba-9f25-09765f5c86df
+  spec:
+    allocateLoadBalancerNodePorts: true
+    clusterIP: 10.100.85.147
+    clusterIPs:
+    - 10.100.85.147
+    externalTrafficPolicy: Cluster
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http-web
+      nodePort: 31695
+      port: 80
+      protocol: TCP
+      targetPort: grafana
+    selector:
+      app.kubernetes.io/instance: monitoring
+      app.kubernetes.io/name: grafana
+    sessionAffinity: None
+    type: LoadBalancer
+  status:
+    loadBalancer:
+      ingress:
+      - hostname: a9d8a4751c8b549ba9f2509765f5c86d-273957681.ap-south-1.elb.amazonaws.com
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: monitoring
+      meta.helm.sh/release-namespace: monitoring
+    creationTimestamp: "2026-04-15T06:04:31Z"
+    labels:
+      app: kube-prometheus-stack-alertmanager
+      app.kubernetes.io/instance: monitoring
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/part-of: kube-prometheus-stack
+      app.kubernetes.io/version: 83.4.2
+      chart: kube-prometheus-stack-83.4.2
+      heritage: Helm
+      release: monitoring
+      self-monitor: "true"
+    name: monitoring-kube-prometheus-alertmanager
+    namespace: monitoring
+    resourceVersion: "4919262"
+    uid: f37fe2dc-fb63-4000-b742-25b3ae51d396
+  spec:
+    clusterIP: 10.100.193.74
+    clusterIPs:
+    - 10.100.193.74
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http-web
+      port: 9093
+      protocol: TCP
+      targetPort: 9093
+    - appProtocol: http
+      name: reloader-web
+      port: 8080
+      protocol: TCP
+      targetPort: reloader-web
+    selector:
+      alertmanager: monitoring-kube-prometheus-alertmanager
+      app.kubernetes.io/name: alertmanager
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: monitoring
+      meta.helm.sh/release-namespace: monitoring
+    creationTimestamp: "2026-04-15T06:04:31Z"
+    labels:
+      app: kube-prometheus-stack-operator
+      app.kubernetes.io/component: prometheus-operator
+      app.kubernetes.io/instance: monitoring
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: kube-prometheus-stack-prometheus-operator
+      app.kubernetes.io/part-of: kube-prometheus-stack
+      app.kubernetes.io/version: 83.4.2
+      chart: kube-prometheus-stack-83.4.2
+      heritage: Helm
+      release: monitoring
+    name: monitoring-kube-prometheus-operator
+    namespace: monitoring
+    resourceVersion: "4919267"
+    uid: c2de00e5-362b-4e0e-afde-7825e10e2fd9
+  spec:
+    clusterIP: 10.100.129.186
+    clusterIPs:
+    - 10.100.129.186
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: https
+      port: 443
+      protocol: TCP
+      targetPort: https
+    selector:
+      app: kube-prometheus-stack-operator
+      release: monitoring
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: monitoring
+      meta.helm.sh/release-namespace: monitoring
+    creationTimestamp: "2026-04-15T06:04:31Z"
+    labels:
+      app: kube-prometheus-stack-prometheus
+      app.kubernetes.io/instance: monitoring
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/part-of: kube-prometheus-stack
+      app.kubernetes.io/version: 83.4.2
+      chart: kube-prometheus-stack-83.4.2
+      heritage: Helm
+      release: monitoring
+      self-monitor: "true"
+    name: monitoring-kube-prometheus-prometheus
+    namespace: monitoring
+    resourceVersion: "4919258"
+    uid: be2eeda8-ee61-46e7-8cc5-89555a403226
+  spec:
+    clusterIP: 10.100.187.57
+    clusterIPs:
+    - 10.100.187.57
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http-web
+      port: 9090
+      protocol: TCP
+      targetPort: 9090
+    - appProtocol: http
+      name: reloader-web
+      port: 8080
+      protocol: TCP
+      targetPort: reloader-web
+    selector:
+      app.kubernetes.io/name: prometheus
+      operator.prometheus.io/name: monitoring-kube-prometheus-prometheus
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: monitoring
+      meta.helm.sh/release-namespace: monitoring
+    creationTimestamp: "2026-04-15T06:04:31Z"
+    labels:
+      app.kubernetes.io/component: metrics
+      app.kubernetes.io/instance: monitoring
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: kube-state-metrics
+      app.kubernetes.io/part-of: kube-state-metrics
+      app.kubernetes.io/version: 2.18.0
+      helm.sh/chart: kube-state-metrics-7.2.2
+      release: monitoring
+    name: monitoring-kube-state-metrics
+    namespace: monitoring
+    resourceVersion: "4919274"
+    uid: 5f49a0c0-ff89-446a-98e0-5963590c28d5
+  spec:
+    clusterIP: 10.100.204.16
+    clusterIPs:
+    - 10.100.204.16
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 8080
+      protocol: TCP
+      targetPort: http
+    selector:
+      app.kubernetes.io/instance: monitoring
+      app.kubernetes.io/name: kube-state-metrics
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: monitoring
+      meta.helm.sh/release-namespace: monitoring
+      prometheus.io/scrape: "true"
+    creationTimestamp: "2026-04-15T06:04:31Z"
+    labels:
+      app.kubernetes.io/component: metrics
+      app.kubernetes.io/instance: monitoring
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: prometheus-node-exporter
+      app.kubernetes.io/part-of: prometheus-node-exporter
+      app.kubernetes.io/version: 1.11.1
+      helm.sh/chart: prometheus-node-exporter-4.53.1
+      jobLabel: node-exporter
+      release: monitoring
+    name: monitoring-prometheus-node-exporter
+    namespace: monitoring
+    resourceVersion: "4919278"
+    uid: f5c68fb1-b485-44e6-a6ae-4e4ae2b1fbe8
+  spec:
+    clusterIP: 10.100.131.17
+    clusterIPs:
+    - 10.100.131.17
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http-metrics
+      port: 9100
+      protocol: TCP
+      targetPort: 9100
+    selector:
+      app.kubernetes.io/instance: monitoring
+      app.kubernetes.io/name: prometheus-node-exporter
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: "2026-04-15T06:04:39Z"
+    labels:
+      app.kubernetes.io/managed-by: prometheus-operator
+      managed-by: prometheus-operator
+      operated-prometheus: "true"
+    name: prometheus-operated
+    namespace: monitoring
+    ownerReferences:
+    - apiVersion: monitoring.coreos.com/v1
+      kind: Prometheus
+      name: monitoring-kube-prometheus-prometheus
+      uid: 29b2511a-8982-4b3d-869d-c65e387eaf72
+    resourceVersion: "4919512"
+    uid: 2d366d3e-49c7-41b1-962e-5f4e278d7cf4
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http-web
+      port: 9090
+      protocol: TCP
+      targetPort: http-web
+    selector:
+      app.kubernetes.io/name: prometheus
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"auth-service","namespace":"qa"},"spec":{"ports":[{"port":80,"targetPort":3001}],"selector":{"app":"auth"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-04-02T05:45:57Z"
+    name: auth-service
+    namespace: qa
+    resourceVersion: "645179"
+    uid: eb8ea370-10f5-4f43-8304-f7921ccfb2f2
+  spec:
+    clusterIP: 10.100.196.2
+    clusterIPs:
+    - 10.100.196.2
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 80
+      protocol: TCP
+      targetPort: 3001
+    selector:
+      app: auth
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"chat-nginx-service","namespace":"qa"},"spec":{"ports":[{"port":80,"targetPort":80}],"selector":{"app":"chat-nginx"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-04-30T10:10:34Z"
+    name: chat-nginx-service
+    namespace: qa
+    resourceVersion: "10147280"
+    uid: 69ebdda4-28d1-4240-b05d-6cebb2102110
+  spec:
+    clusterIP: 10.100.253.41
+    clusterIPs:
+    - 10.100.253.41
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 80
+      protocol: TCP
+      targetPort: 80
+    selector:
+      app: chat-nginx
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"chat-service","namespace":"qa"},"spec":{"ports":[{"port":80,"targetPort":8080}],"selector":{"app":"chat"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-04-28T06:03:06Z"
+    name: chat-service
+    namespace: qa
+    resourceVersion: "9405986"
+    uid: c37aa9b8-767f-43b1-9f59-251f86c2f6dc
+  spec:
+    clusterIP: 10.100.96.146
+    clusterIPs:
+    - 10.100.96.146
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 80
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      app: chat
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"course-service","namespace":"qa"},"spec":{"ports":[{"port":80,"targetPort":4001}],"selector":{"app":"course"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-04-03T10:15:14Z"
+    name: course-service
+    namespace: qa
+    resourceVersion: "1002735"
+    uid: 79c86b01-029c-4bcb-944d-9afe69a0f90c
+  spec:
+    clusterIP: 10.100.239.24
+    clusterIPs:
+    - 10.100.239.24
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 80
+      protocol: TCP
+      targetPort: 4001
+    selector:
+      app: course
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"home-service","namespace":"qa"},"spec":{"ports":[{"port":80,"targetPort":5001}],"selector":{"app":"home"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-04-03T10:56:25Z"
+    name: home-service
+    namespace: qa
+    resourceVersion: "1012236"
+    uid: fe4e9dba-3ab3-4235-aba2-e81136eb2ee8
+  spec:
+    clusterIP: 10.100.136.81
+    clusterIPs:
+    - 10.100.136.81
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 80
+      protocol: TCP
+      targetPort: 5001
+    selector:
+      app: home
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"loki-proxy","namespace":"qa"},"spec":{"ports":[{"nodePort":32010,"port":3100,"targetPort":3100}],"type":"NodePort"}}
+    creationTimestamp: "2026-04-29T06:59:06Z"
+    name: loki-proxy
+    namespace: qa
+    resourceVersion: "9777016"
+    uid: bd68aae9-1ca4-4b17-86b6-072a70a695d3
+  spec:
+    clusterIP: 10.100.145.39
+    clusterIPs:
+    - 10.100.145.39
+    externalTrafficPolicy: Cluster
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - nodePort: 32010
+      port: 3100
+      protocol: TCP
+      targetPort: 3100
+    sessionAffinity: None
+    type: NodePort
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"payment-service","namespace":"qa"},"spec":{"ports":[{"port":80,"targetPort":7001}],"selector":{"app":"payment"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-04-03T08:06:58Z"
+    name: payment-service
+    namespace: qa
+    resourceVersion: "973179"
+    uid: cfe81da0-d460-4172-896f-1843770fdcdf
+  spec:
+    clusterIP: 10.100.162.15
+    clusterIPs:
+    - 10.100.162.15
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 80
+      protocol: TCP
+      targetPort: 7001
+    selector:
+      app: payment
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+kind: List
+metadata:
+  resourceVersion: ""

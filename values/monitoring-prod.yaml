@@ -1,0 +1,13 @@
+fullnameOverride: monitoring-kube-prometheus
+
+grafana:
+  service:
+    type: ClusterIP
+
+prometheus:
+  prometheusSpec:
+    replicas: 1
+
+alertmanager:
+  alertmanagerSpec:
+    replicas: 1
